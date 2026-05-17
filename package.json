@@ -1,0 +1,60 @@
+{
+  "name": "pascal-triangle-visualizer",
+  "version": "1.0.0",
+  "description": "Advanced Pascal's Triangle Visualizer and Binomial Coefficient Calculator",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "build": "electron-builder",
+    "build-win": "electron-builder --win",
+    "build-portable": "electron-builder --win --portable",
+    "serve": "npx serve . -p 8080",
+    "test": "echo Manual testing required - see README.md for test cases"
+  },
+  "keywords": [
+    "pascal-triangle",
+    "binomial-coefficient",
+    "mathematics",
+    "visualization",
+    "calculator",
+    "combinatorics",
+    "electron",
+    "desktop-app"
+  ],
+  "author": "Advanced Mathematical Tools",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.0.0",
+    "serve": "^14.2.0"
+  },
+  "build": {
+    "appId": "com.pascaltriangle.visualizer",
+    "productName": "Pascal Triangle Visualizer",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "portable",
+      "icon": "icon.ico"
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}.${ext}"
+    },
+    "files": [
+      "**/*",
+      "!node_modules",
+      "!dist",
+      "!package-lock.json"
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/pascal-triangle-visualizer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/pascal-triangle-visualizer/issues"
+  },
+  "homepage": "https://github.com/your-username/pascal-triangle-visualizer#readme"
+}

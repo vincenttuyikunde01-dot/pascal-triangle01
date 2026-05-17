@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pascal Triangle Visualizer - Launcher</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .launcher-container {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 600px;
+        }
+        .logo {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .features {
+            text-align: left;
+            margin: 20px 0;
+        }
+        .feature {
+            margin: 10px 0;
+            padding: 10px;
+            background: #f8f9fa;
+            border-left: 4px solid #007bff;
+        }
+        .btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+        .btn-secondary {
+            background: #6c757d;
+        }
+        .btn-secondary:hover {
+            background: #545b62;
+        }
+        .instructions {
+            background: #e7f3ff;
+            border: 1px solid #b3d9ff;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .instructions h3 {
+            margin-top: 0;
+            color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="launcher-container">
+        <div class="logo">📐</div>
+        <h1>Pascal Triangle Visualizer</h1>
+        <p class="subtitle">Advanced Mathematical Tool for Education</p>
+        
+        <div class="features">
+            <div class="feature">✅ Unlimited Pascal Triangle Generation</div>
+            <div class="feature">✅ Binomial Coefficient Calculator</div>
+            <div class="feature">✅ Interactive Interface</div>
+            <div class="feature">✅ Calculation History</div>
+            <div class="feature">✅ Customizable Design</div>
+        </div>
+
+        <div class="instructions">
+            <h3>📋 How to Use:</h3>
+            <ol>
+                <li><strong>Option 1:</strong> Click "Launch App" to open directly</li>
+                <li><strong>Option 2:</strong> Run <code>portable-app.bat</code> for full server experience</li>
+                <li><strong>Option 3:</strong> Open <code>index.html</code> in any web browser</li>
+            </ol>
+        </div>
+
+        <a href="index.html" class="btn">🚀 Launch App</a>
+        <a href="#" onclick="window.open('index.html', '_blank', 'width=1200,height=800'); return false;" class="btn btn-secondary">📱 Open in New Window</a>
+
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #ddd;">
+            <p style="color: #666; font-size: 14px;">
+                <strong>Version:</strong> 1.0.0 | 
+                <strong>Academic Year:</strong> 2025-2026 | 
+                <strong>Lecturer:</strong> Sylvain HABIMANA
+            </p>
+            <p style="color: #666; font-size: 12px;">
+                Group 4 - Probability and Statistics for Computer Science<br>
+                © All rights reserved
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Auto-open in fullscreen if launched from portable app
+        if (window.location.search.includes('fullscreen=true')) {
+            document.documentElement.requestFullscreen();
+        }
+    </script>
+</body>
+</html>

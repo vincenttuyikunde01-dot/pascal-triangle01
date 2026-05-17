@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pascal Triangle Visualizer - Standalone</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #000000;
+            --triangle-color: #007bff;
+            --font-family: 'Arial';
+            --font-size: 14px;
+        }
+        
+        body {
+            font-family: var(--font-family);
+            background: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        
+        .blue-header {
+            background: #007bff;
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .sidebar {
+            background: white;
+            border-right: 1px solid #dee2e6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .sidebar-content {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .card {
+            border: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .card-header {
+            background: #007bff;
+            color: white;
+            border-radius: 8px 8px 0 0;
+        }
+        
+        .main-content {
+            flex: 1;
+            min-height: calc(100vh - 80px);
+        }
+        
+        .triangle-container {
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            overflow-x: auto;
+            min-height: 300px;
+        }
+        
+        .triangle-row {
+            display: flex;
+            justify-content: center;
+            margin: 5px 0;
+        }
+        
+        .triangle-number {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            padding: 8px 12px;
+            margin: 2px;
+            border-radius: 4px;
+            font-size: var(--font-size);
+            min-width: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .triangle-number:hover {
+            background: #007bff;
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        
+        .btn {
+            background: var(--triangle-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px 0;
+            font-size: 16px;
+            transition: background 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #0056b3;
+        }
+        
+        .btn-success {
+            background: #198754;
+        }
+        
+        .btn-success:hover {
+            background: #157347;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background: #545b62;
+        }
+        
+        .form-text {
+            font-size: 14px;
+            color: #6c757d;
+            margin-bottom: 5px;
+        }
+        
+        .alert {
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            max-width: 300px;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        
+        .alert-danger {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        
+        .history-list {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .history-item {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .history-item:hover {
+            background: #f8f9fa;
+        }
+        
+        .footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-radius: 8px 8px 0 0;
+        }
+        
+        .academic-info {
+            background: orange;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-radius: 8px 8px 0 0;
+        }
+        
+        .zoom-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 10px;
+            z-index: 1000;
+        }
+        
+        .zoom-btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 2px;
+        }
+        
+        .zoom-btn:hover {
+            background: #0056b3;
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                min-height: auto;
+            }
+            
+            .main-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Blue Header -->
+    <div class="blue-header">
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col">
+                    <h1 class="h3 mb-0"><i class="bi bi-triangle-fill" style="color: gold;"></i> Pascal's Triangle Visualizer</h1>
+                    <p class="mb-0 opacity-75">Advanced Binomial Coefficient Calculator & Triangle Generator</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="container-fluid p-0">
+        <div class="row g-0">
+            <!-- Left Sidebar Menu -->
+            <aside class="col-lg-3 col-md-4 sidebar">
+                <div class="sidebar-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="bi bi-sliders"></i> Controls</h5>
+                        </div>
+                        <div class="card-body">
+                            <!-- Triangle Generator -->
+                            <div class="mb-4">
+                                <h6 class="text-success">Pascal Triangle Generator</h6>
+                                <div class="mb-3">
+                                    <label for="triangleRows" class="form-label">Number of Rows:</label>
+                                    <input type="number" class="form-control" id="triangleRows" placeholder="Enter N (unlimited)" min="1" value="10">
+                                    <div class="form-text">Generate Pascal's Triangle with unlimited rows</div>
+                                </div>
+                                <button class="btn w-100" id="generateTriangle">
+                                    <i class="bi bi-triangle-fill"></i> Generate Triangle
+                                </button>
+                            </div>
+
+                            <!-- Binomial Calculator -->
+                            <div class="mb-4">
+                                <h6 class="text-success">Binomial Calculator</h6>
+                                <div class="mb-3">
+                                    <label for="binomialN" class="form-label">n (total items):</label>
+                                    <input type="number" class="form-control" id="binomialN" placeholder="Enter n (unlimited)" min="0">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="binomialR" class="form-label">r (selected items):</label>
+                                    <input type="number" class="form-control" id="binomialR" placeholder="Enter r (unlimited)" min="0">
+                                </div>
+                                <button class="btn btn-success w-100" id="calculateBinomial">
+                                    <i class="bi bi-calculator"></i> Calculate nCr
+                                </button>
+                                <div id="binomialResult" style="display: none; margin: 20px 0;">
+                                    <h6>Result: <span id="binomialValue"></span></h6>
+                                </div>
+                            </div>
+
+                            <!-- Customization -->
+                            <div class="mb-4">
+                                <h6 class="text-success">Customization</h6>
+                                <div class="mb-3">
+                                    <label for="bgColor" class="form-label">Background Color:</label>
+                                    <input type="color" class="form-control" id="bgColor" value="#ffffff">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="textColor" class="form-label">Text Color:</label>
+                                    <input type="color" class="form-control" id="textColor" value="#000000">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="triangleColor" class="form-label">Triangle Color:</label>
+                                    <input type="color" class="form-control" id="triangleColor" value="#007bff">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="fontFamily" class="form-label">Font Family:</label>
+                                    <select class="form-control" id="fontFamily">
+                                        <option value="Arial">Arial</option>
+                                        <option value="Times New Roman">Times New Roman</option>
+                                        <option value="Courier New">Courier New</option>
+                                        <option value="Georgia">Georgia</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="fontSize" class="form-label">Font Size: <span id="fontSizeValue">14</span>px</label>
+                                    <input type="range" class="form-control" id="fontSize" min="10" max="24" value="14">
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-secondary" id="applyCustomization">
+                                        <i class="bi bi-palette"></i> Apply
+                                    </button>
+                                    <button class="btn btn-secondary" id="resetSettings">
+                                        <i class="bi bi-arrow-clockwise"></i> Reset
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- History -->
+                            <div class="mb-4">
+                                <h6 class="text-success">History</h6>
+                                <div class="card">
+                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                        <h5 class="mb-0"><i class="bi bi-clock-history"></i> Calculation History</h5>
+                                        <button class="btn btn-sm btn-outline-danger" id="clearHistory">
+                                            <i class="bi bi-trash"></i> Clear
+                                        </button>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="historyList" class="history-list">
+                                            <!-- History items will be displayed here -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="col-lg-9 col-md-8">
+                <div class="triangle-container" id="triangleDisplay">
+                    <div style="text-align: center; padding: 50px; color: #666;">
+                        <i class="bi bi-triangle-fill" style="font-size: 48px; color: gold;"></i>
+                        <p>Click "Generate Triangle" to start</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Academic Information -->
+    <div class="academic-info">
+        <p class="mb-0">academic year 2025_2026<br>First project in statistic and probability<br>lecturer name: Sylvain HABIMANA</p>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p class="mb-0">Groupe 4 probability and statistics for computer scince &copy; allright served</p>
+    </div>
+
+    <!-- Zoom Controls -->
+    <div class="zoom-controls">
+        <button class="zoom-btn" id="zoomIn" title="Zoom In">
+            <i class="bi bi-zoom-in"></i>
+        </button>
+        <button class="zoom-btn" id="zoomOut" title="Zoom Out">
+            <i class="bi bi-zoom-out"></i>
+        </button>
+        <button class="zoom-btn" id="resetZoom" title="Reset Zoom">
+            <i class="bi bi-arrows-fullscreen"></i>
+        </button>
+    </div>
+
+    <script>
+        // Pascal's Triangle Visualizer - Complete Standalone Application
+        class PascalTriangleVisualizer {
+            constructor() {
+                this.currentTriangle = [];
+                this.currentN = 0;
+                this.zoomLevel = 1;
+                this.calculationHistory = [];
+                this.settings = {
+                    bgColor: '#ffffff',
+                    textColor: '#000000',
+                    triangleColor: '#007bff',
+                    fontFamily: 'Arial',
+                    fontSize: 14
+                };
+                
+                this.initializeEventListeners();
+                this.loadSettings();
+                this.loadHistory();
+                this.updateStatistics();
+            }
+
+            // Pascal Triangle Generation Algorithm
+            generateTriangle() {
+                const n = parseInt(document.getElementById('triangleRows').value);
+                
+                if (isNaN(n) || n < 1) {
+                    this.showError('Please enter a valid number of rows (minimum 1)');
+                    return;
+                }
+                
+                this.showLoading(true);
+                
+                setTimeout(() => {
+                    try {
+                        this.currentTriangle = this.buildPascalTriangle(n);
+                        this.currentN = n;
+                        this.renderTriangle();
+                        this.updateStatistics();
+                        this.showSuccess(`Generated Pascal's Triangle with ${n} rows`);
+                    } catch (error) {
+                        this.showError('Error generating triangle: ' + error.message);
+                    } finally {
+                        this.showLoading(false);
+                    }
+                }, n > 100 ? 10 : 0);
+            }
+
+            buildPascalTriangle(n) {
+                const triangle = [];
+                
+                for (let i = 0; i <= n; i++) {
+                    const row = [];
+                    for (let j = 0; j <= i; j++) {
+                        if (j === 0 || j === i) {
+                            row.push(1n);
+                        } else {
+                            const value = triangle[i - 1][j - 1] + triangle[i - 1][j];
+                            row.push(value);
+                        }
+                    }
+                    triangle.push(row);
+                }
+                
+                return triangle;
+            }
+
+            renderTriangle() {
+                const container = document.getElementById('triangleDisplay');
+                container.innerHTML = '';
+                
+                if (this.currentTriangle.length === 0) {
+                    container.innerHTML = `
+                        <div class="text-center text-muted py-5">
+                            <i class="bi bi-triangle display-1"></i>
+                            <p>No triangle generated yet. Enter a number of rows and click "Generate Triangle".</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                const rowsToDisplay = this.currentN <= 100 ? this.currentTriangle : [this.currentTriangle[this.currentTriangle.length - 1]];
+                
+                if (this.currentN > 100) {
+                    const infoMessage = document.createElement('div');
+                    infoMessage.className = 'alert alert-success';
+                    infoMessage.innerHTML = `
+                        <i class="bi bi-info-circle"></i> <strong>Performance Mode:</strong> For N > 100, only the last row is displayed for better performance. The complete triangle (${this.currentN} rows) is calculated internally.
+                    `;
+                    container.appendChild(infoMessage);
+                }
+                
+                rowsToDisplay.forEach((row, i) => {
+                    const rowDiv = document.createElement('div');
+                    rowDiv.className = 'triangle-row';
+                    
+                    row.forEach((num, j) => {
+                        const numDiv = document.createElement('div');
+                        numDiv.className = 'triangle-number';
+                        numDiv.textContent = this.formatBigInt(num);
+                        numDiv.title = `Position: (${i},${j})\\nValue: ${num}`;
+                        numDiv.addEventListener('click', () => this.highlightElement(i, j));
+                        rowDiv.appendChild(numDiv);
+                    });
+                    
+                    container.appendChild(rowDiv);
+                });
+            }
+
+            // Binomial Coefficient Calculator
+            calculateBinomial() {
+                const n = parseInt(document.getElementById('binomialN').value);
+                const r = parseInt(document.getElementById('binomialR').value);
+                
+                if (isNaN(n) || isNaN(r)) {
+                    this.showError('Please enter valid numbers for n and r');
+                    return;
+                }
+                
+                if (r > n) {
+                    this.showError('r cannot be greater than n');
+                    return;
+                }
+                
+                try {
+                    const result = this.binomialCoefficient(n, r);
+                    this.displayBinomialResult(n, r, result);
+                    this.saveToHistory(n, r, result);
+                    this.updateStatistics();
+                    this.showSuccess(`Calculated C(${n},${r}) = ${result}`);
+                } catch (error) {
+                    this.showError('Error calculating binomial coefficient: ' + error.message);
+                }
+            }
+
+            binomialCoefficient(n, r) {
+                r = Math.min(r, n - r);
+                
+                if (r < 0) return 0n;
+                if (r === 0) return 1n;
+                
+                let result = 1n;
+                for (let i = 0; i < r; i++) {
+                    result = result * BigInt(n - i) / BigInt(i + 1);
+                }
+                
+                return result;
+            }
+
+            displayBinomialResult(n, r, result) {
+                const resultDiv = document.getElementById('binomialResult');
+                const resultValue = document.getElementById('binomialValue');
+                
+                resultDiv.style.display = 'block';
+                resultValue.textContent = this.formatBigInt(result);
+                
+                if (n <= this.currentN) {
+                    this.highlightElement(n, r);
+                }
+            }
+
+            // Customization System
+            applyCustomization() {
+                this.settings.bgColor = document.getElementById('bgColor').value;
+                this.settings.textColor = document.getElementById('textColor').value;
+                this.settings.triangleColor = document.getElementById('triangleColor').value;
+                this.settings.fontFamily = document.getElementById('fontFamily').value;
+                this.settings.fontSize = parseInt(document.getElementById('fontSize').value);
+                
+                this.updateCSSVariables();
+                this.renderTriangle();
+                this.saveSettings();
+                this.showSuccess('Customization applied successfully');
+            }
+
+            updateCSSVariables() {
+                const root = document.documentElement;
+                root.style.setProperty('--bg-color', this.settings.bgColor);
+                root.style.setProperty('--text-color', this.settings.textColor);
+                root.style.setProperty('--triangle-color', this.settings.triangleColor);
+                root.style.setProperty('--font-family', this.settings.fontFamily);
+                root.style.setProperty('--font-size', this.settings.fontSize + 'px');
+            }
+
+            resetSettings() {
+                this.settings = {
+                    bgColor: '#ffffff',
+                    textColor: '#000000',
+                    triangleColor: '#007bff',
+                    fontFamily: 'Arial',
+                    fontSize: 14
+                };
+                
+                document.getElementById('bgColor').value = this.settings.bgColor;
+                document.getElementById('textColor').value = this.settings.textColor;
+                document.getElementById('triangleColor').value = this.settings.triangleColor;
+                document.getElementById('fontFamily').value = this.settings.fontFamily;
+                document.getElementById('fontSize').value = this.settings.fontSize;
+                document.getElementById('fontSizeValue').textContent = this.settings.fontSize;
+                
+                this.updateCSSVariables();
+                this.renderTriangle();
+                this.saveSettings();
+                this.showSuccess('Settings reset to default');
+            }
+
+            // Zoom Controls
+            zoomIn() {
+                this.zoomLevel = Math.min(this.zoomLevel * 1.2, 3);
+                this.applyZoom();
+            }
+
+            zoomOut() {
+                this.zoomLevel = Math.max(this.zoomLevel / 1.2, 0.5);
+                this.applyZoom();
+            }
+
+            resetZoom() {
+                this.zoomLevel = 1;
+                this.applyZoom();
+            }
+
+            applyZoom() {
+                const display = document.getElementById('triangleDisplay');
+                display.style.transform = `scale(${this.zoomLevel})`;
+            }
+
+            // History Management
+            saveToHistory(n, r, result) {
+                const calculation = {
+                    id: Date.now(),
+                    n: n,
+                    r: r,
+                    result: result.toString()
+                };
+                
+                this.calculationHistory.unshift(calculation);
+                
+                if (this.calculationHistory.length > 100) {
+                    this.calculationHistory = this.calculationHistory.slice(0, 100);
+                }
+                
+                this.saveHistory();
+                this.updateHistoryDisplay();
+            }
+
+            updateHistoryDisplay() {
+                const historyList = document.getElementById('historyList');
+                
+                if (this.calculationHistory.length === 0) {
+                    historyList.innerHTML = '<p class="text-muted">No calculations yet</p>';
+                    return;
+                }
+                
+                historyList.innerHTML = this.calculationHistory.map(calc => `
+                    <div class="history-item" onclick="app.displayBinomialResult(${calc.n}, ${calc.r}, ${calc.result})">
+                        <strong>C(${calc.n},${calc.r})</strong> = ${calc.result}
+                    </div>
+                `).join('');
+            }
+
+            clearHistory() {
+                this.calculationHistory = [];
+                this.saveHistory();
+                this.updateHistoryDisplay();
+                this.updateStatistics();
+                this.showSuccess('History cleared successfully');
+            }
+
+            // Storage System
+            saveSettings() {
+                localStorage.setItem('pascalTriangleSettings', JSON.stringify(this.settings));
+            }
+
+            loadSettings() {
+                const saved = localStorage.getItem('pascalTriangleSettings');
+                if (saved) {
+                    this.settings = JSON.parse(saved);
+                    
+                    document.getElementById('bgColor').value = this.settings.bgColor;
+                    document.getElementById('textColor').value = this.settings.textColor;
+                    document.getElementById('triangleColor').value = this.settings.triangleColor;
+                    document.getElementById('fontFamily').value = this.settings.fontFamily;
+                    document.getElementById('fontSize').value = this.settings.fontSize;
+                    document.getElementById('fontSizeValue').textContent = this.settings.fontSize;
+                    
+                    this.updateCSSVariables();
+                }
+            }
+
+            saveHistory() {
+                localStorage.setItem('pascalTriangleHistory', JSON.stringify(this.calculationHistory));
+            }
+
+            loadHistory() {
+                const saved = localStorage.getItem('pascalTriangleHistory');
+                if (saved) {
+                    this.calculationHistory = JSON.parse(saved);
+                }
+            }
+
+            // Statistics
+            updateStatistics() {
+                document.getElementById('currentN').textContent = this.currentN || '-';
+                document.getElementById('totalElements').textContent = this.currentTriangle.reduce((sum, row) => sum + row.length, 0);
+                document.getElementById('calculationCount').textContent = this.calculationHistory.length;
+            }
+
+            // Utility Functions
+            formatBigInt(value) {
+                if (typeof value === 'bigint') {
+                    const str = value.toString();
+                    if (str.length > 20) {
+                        return str.substring(0, 8) + '...' + str.substring(str.length - 8) + ` (${str.length} digits)`;
+                    }
+                    return str;
+                }
+                return value.toString();
+            }
+
+            highlightElement(row, col) {
+                document.querySelectorAll('.highlight-element').forEach(el => el.classList.remove('highlight-element'));
+                
+                const triangleRows = document.querySelectorAll('.triangle-row');
+                if (triangleRows[row]) {
+                    const numbers = triangleRows[row].querySelectorAll('.triangle-number');
+                    if (numbers[col]) {
+                        numbers[col].classList.add('highlight-element');
+                        numbers[col].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }
+                }
+            }
+
+            // Event Listeners
+            initializeEventListeners() {
+                document.getElementById('generateTriangle').addEventListener('click', () => this.generateTriangle());
+                document.getElementById('calculateBinomial').addEventListener('click', () => this.calculateBinomial());
+                document.getElementById('applyCustomization').addEventListener('click', () => this.applyCustomization());
+                document.getElementById('resetSettings').addEventListener('click', () => this.resetSettings());
+                document.getElementById('zoomIn').addEventListener('click', () => this.zoomIn());
+                document.getElementById('zoomOut').addEventListener('click', () => this.zoomOut());
+                document.getElementById('resetZoom').addEventListener('click', () => this.resetZoom());
+                document.getElementById('viewHistory').addEventListener('click', () => this.updateHistoryDisplay());
+                document.getElementById('clearHistory').addEventListener('click', () => this.clearHistory());
+                document.getElementById('fontSize').addEventListener('input', (e) => {
+                    document.getElementById('fontSizeValue').textContent = e.target.value;
+                });
+            }
+
+            // UI Feedback
+            showLoading(show) {
+                const container = document.getElementById('triangleDisplay');
+                if (show) {
+                    container.innerHTML = `
+                        <div class="text-center py-5">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+
+            showError(message) {
+                const alertDiv = document.createElement('div');
+                alertDiv.className = 'alert alert-danger alert-dismissible fade show';
+                alertDiv.innerHTML = `
+                    <i class="bi bi-exclamation-triangle"></i> ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                document.body.appendChild(alertDiv);
+                
+                setTimeout(() => {
+                    if (alertDiv.parentNode) {
+                        alertDiv.parentNode.removeChild(alertDiv);
+                    }
+                }, 3000);
+            }
+
+            showSuccess(message) {
+                const alertDiv = document.createElement('div');
+                alertDiv.className = 'alert alert-success alert-dismissible fade show';
+                alertDiv.innerHTML = `
+                    <i class="bi bi-check-circle"></i> ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                document.body.appendChild(alertDiv);
+                
+                setTimeout(() => {
+                    if (alertDiv.parentNode) {
+                        alertDiv.parentNode.removeChild(alertDiv);
+                    }
+                }, 3000);
+            }
+        }
+
+        // Initialize Application
+        document.addEventListener('DOMContentLoaded', () => {
+            window.app = new PascalTriangleVisualizer();
+            
+            setTimeout(() => {
+                document.getElementById('triangleRows').value = 10;
+                window.app.generateTriangle();
+            }, 500);
+        });
+    </script>
+</body>
+</html>

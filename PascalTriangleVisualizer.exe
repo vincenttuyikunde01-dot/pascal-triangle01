@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Pascal Triangle Visualizer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background: #007bff;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px 8px 0 0;
+        }
+        .main-content {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .sidebar {
+            flex: 1;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .content {
+            flex: 3;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px 0;
+            font-size: 16px;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+        .form-control {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-radius: 8px 8px 0 0;
+        }
+        .triangle-display {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            min-height: 300px;
+            overflow-x: auto;
+        }
+        .triangle-row {
+            display: flex;
+            justify-content: center;
+            margin: 5px 0;
+        }
+        .triangle-number {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            padding: 8px 12px;
+            margin: 2px;
+            border-radius: 4px;
+            font-size: 14px;
+            min-width: 40px;
+            text-align: center;
+        }
+        .alert {
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        .alert-success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .alert-danger {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📐 Pascal Triangle Visualizer</h1>
+            <p>Advanced Mathematical Tool for Education</p>
+        </div>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <h3>Controls</h3>
+                
+                <div>
+                    <label>Number of Rows:</label>
+                    <input type="number" id="triangleRows" class="form-control" placeholder="Enter N (unlimited)" min="1" value="10">
+                    <button class="btn" onclick="generateTriangle()">Generate Triangle</button>
+                </div>
+
+                <div>
+                    <h4>Binomial Calculator</h4>
+                    <label>n (total items):</label>
+                    <input type="number" id="binomialN" class="form-control" placeholder="Enter n (unlimited)" min="0">
+                    
+                    <label>r (selected items):</label>
+                    <input type="number" id="binomialR" class="form-control" placeholder="Enter r (unlimited)" min="0">
+                    
+                    <button class="btn" onclick="calculateBinomial()">Calculate nCr</button>
+                </div>
+
+                <div id="binomialResult" style="display: none; margin: 20px 0;">
+                    <h4>Result: <span id="resultValue"></span></h4>
+                </div>
+            </div>
+
+            <div class="content">
+                <div class="triangle-display" id="triangleDisplay">
+                    <div style="text-align: center; padding: 50px; color: #666;">
+                        <i class="bi bi-triangle" style="font-size: 48px; color: gold;"></i>
+                        <p>Click "Generate Triangle" to start</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>academic year 2025_2026<br>First project in statistic and probability<br>lecturer name: Sylvain HABIMANA</p>
+            <p style="margin-top: 10px; font-size: 12px;">© 2025-2026 Group 4 - Probability and Statistics for Computer Science</p>
+        </div>
+    </div>
+
+    <script>
+        // Pascal Triangle Generation
+        function generateTriangle() {
+            const n = parseInt(document.getElementById('triangleRows').value);
+            
+            if (isNaN(n) || n < 1) {
+                showAlert('Please enter a valid number of rows (minimum 1)', 'danger');
+                return;
+            }
+            
+            const triangle = buildPascalTriangle(n);
+            displayTriangle(triangle);
+            showAlert(`Generated Pascal's Triangle with ${n} rows`, 'success');
+        }
+
+        function buildPascalTriangle(n) {
+            const triangle = [];
+            
+            for (let i = 0; i <= n; i++) {
+                const row = [];
+                for (let j = 0; j <= i; j++) {
+                    if (j === 0 || j === i) {
+                        row.push(1);
+                    } else {
+                        row.push(triangle[i-1][j-1] + triangle[i-1][j]);
+                    }
+                }
+                triangle.push(row);
+            }
+            
+            return triangle;
+        }
+
+        function displayTriangle(triangle) {
+            const display = document.getElementById('triangleDisplay');
+            display.innerHTML = '';
+            
+            triangle.forEach((row, i) => {
+                const rowDiv = document.createElement('div');
+                rowDiv.className = 'triangle-row';
+                
+                row.forEach((num, j) => {
+                    const numDiv = document.createElement('div');
+                    numDiv.className = 'triangle-number';
+                    numDiv.textContent = num;
+                    numDiv.title = `Position: (${i},${j})\nValue: ${num}`;
+                    rowDiv.appendChild(numDiv);
+                });
+                
+                display.appendChild(rowDiv);
+            });
+        }
+
+        // Binomial Coefficient Calculator
+        function calculateBinomial() {
+            const n = parseInt(document.getElementById('binomialN').value);
+            const r = parseInt(document.getElementById('binomialR').value);
+            
+            if (isNaN(n) || isNaN(r)) {
+                showAlert('Please enter valid numbers for n and r', 'danger');
+                return;
+            }
+            
+            if (r > n) {
+                showAlert('r cannot be greater than n', 'danger');
+                return;
+            }
+            
+            const result = binomialCoefficient(n, r);
+            displayBinomialResult(n, r, result);
+            showAlert(`Calculated C(${n},${r}) = ${result}`, 'success');
+        }
+
+        function binomialCoefficient(n, r) {
+            // Apply symmetry: C(n, r) = C(n, n-r)
+            r = Math.min(r, n - r);
+            
+            if (r < 0) return 0;
+            if (r === 0) return 1;
+            
+            let result = 1;
+            for (let i = 0; i < r; i++) {
+                result = result * (n - i) / (i + 1);
+            }
+            
+            return result;
+        }
+
+        function displayBinomialResult(n, r, result) {
+            const resultDiv = document.getElementById('binomialResult');
+            const resultValue = document.getElementById('resultValue');
+            
+            resultDiv.style.display = 'block';
+            resultValue.textContent = result;
+        }
+
+        // Alert System
+        function showAlert(message, type) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.innerHTML = message;
+            
+            document.body.appendChild(alertDiv);
+            
+            setTimeout(() => {
+                alertDiv.remove();
+            }, 3000);
+        }
+
+        // Initialize with demo
+        document.addEventListener('DOMContentLoaded', () => {
+            generateTriangle();
+        });
+    </script>
+</body>
+</html>
